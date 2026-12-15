@@ -1,0 +1,222 @@
+/* =====================================================================
+   AROMABAR — Kampanya / Bekleme Ekranı Ayarları (Yönetim Paneli) ve
+   bekleme ekranındaki özel slaytlar. Orman yeşili + altın tema.
+   ===================================================================== */
+
+/* ---------- Bekleme ekranı: kapatılan slaytlar ve görselli slaytlar ---------- */
+.idle-slide.is-off { display: none; }
+
+.idle-slide-img {
+  display: block;
+  max-width: min(100%, 720px);
+  max-height: min(34vh, 320px);
+  border-radius: 20px;
+  border: 2px solid var(--brand-gold);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.38);
+  object-fit: cover;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.idle-slide.has-img { gap: 12px; }
+.idle-slide.has-img .idle-slide-title { font-size: clamp(28px, 5.2vw, 58px); }
+.idle-slide-custom .idle-slide-title,
+.idle-slide-custom .idle-slide-text { overflow-wrap: anywhere; max-width: 92%; }
+
+/* ---------- Yönetim Paneli formu ---------- */
+.ca-form-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  gap: 18px;
+  margin-top: 12px;
+  align-items: start;
+}
+
+@media (max-width: 760px) {
+  .ca-form-grid { grid-template-columns: 1fr; }
+}
+
+.ca-hint { font-size: 11.5px; font-weight: 500; color: var(--text-muted); }
+
+.ca-badge-picks { display: flex; flex-wrap: wrap; gap: 6px; margin-top: -4px; }
+
+.ca-badge-picks button {
+  border: 1px solid #E6D9A6;
+  background: #FFFBEC;
+  color: var(--brand-green-deep);
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  min-height: 34px;
+}
+
+.ca-badge-picks button.active { background: var(--brand-gold); border-color: var(--brand-gold); }
+
+#caFormSection.editing h4 { color: var(--brand-gold-dark); }
+
+.ca-preview-label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--brand-green-deep);
+  margin-bottom: 5px;
+}
+
+/* Bekleme ekranının küçük kopyası */
+.ca-preview {
+  aspect-ratio: 4 / 3;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  text-align: center;
+  color: #FFFFFF;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(222, 197, 101, 0.22), transparent 42%),
+    radial-gradient(circle at 85% 90%, rgba(91, 130, 101, 0.55), transparent 50%),
+    linear-gradient(160deg, #2C4634 0%, #1E3325 70%, #142219 100%);
+  border: 2px solid var(--brand-gold);
+}
+
+.ca-preview img {
+  max-width: 100%;
+  max-height: 42%;
+  border-radius: 10px;
+  border: 1.5px solid var(--brand-gold);
+  object-fit: cover;
+}
+
+.ca-preview-tag {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--brand-green-deep);
+  background: var(--brand-gold);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.ca-preview-title {
+  font-family: 'Cinzel', 'Forum', Georgia, serif;
+  font-size: 20px;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  overflow-wrap: anywhere;
+}
+
+.ca-preview-title em { font-style: normal; color: var(--brand-gold); }
+.ca-preview-text { font-size: 11.5px; color: #D6E2DA; overflow-wrap: anywhere; }
+.ca-preview-empty { font-size: 12px; color: #C9D6CD; }
+.ca-preview-imgerr { font-size: 11px; color: #F3CFCA; }
+
+/* ---------- Slayt listesi ---------- */
+.ca-list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ca-summary { font-size: 12px; font-weight: 700; color: var(--brand-gold-dark); }
+
+.ca-thumb {
+  width: 64px;
+  height: 48px;
+  border-radius: 9px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid var(--border-light);
+  background: linear-gradient(160deg, #2C4634 0%, #1E3325 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-gold);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 3px;
+  overflow: hidden;
+}
+
+.ca-row-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--brand-green-deep);
+  background: var(--brand-gold);
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-inline-end: 6px;
+  vertical-align: 1px;
+}
+
+.ca-row-title em { font-style: normal; color: var(--brand-gold-dark); }
+
+.ca-state {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #E8F0EA;
+  color: #1E6435;
+  white-space: nowrap;
+}
+
+.ca-state.off { background: #F1F1F1; color: #6B6B6B; }
+
+.cp-admin-row.ca-off .cp-admin-info,
+.cp-admin-row.ca-off .ca-thumb { opacity: 0.55; }
+
+.ca-toggle-btn {
+  border: 1px solid #E6D9A6;
+  background: #FFFBEC;
+  color: #7A6420;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.ca-toggle-btn.make-active { border-color: #C9DCCF; background: #F1F6F2; color: var(--brand-green-deep); }
+.ca-toggle-btn:disabled, .cp-edit-btn:disabled, .cp-del-btn:disabled { opacity: 0.6; cursor: wait; }
+
+.ca-sheet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.ca-sheet-row:empty { display: none; }
+
+.ca-sheet-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.ca-sheet-status[hidden], #caSyncBtn[hidden] { display: none; }
+.ca-sheet-status::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #B7B7B7;
+}
+
+.ca-sheet-status.on { color: #1E6435; }
+.ca-sheet-status.on::before { background: #3C9A5F; }
+
+.cp-form-msg.warn { color: #8A6A12; }
