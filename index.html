@@ -6401,5 +6401,121 @@
   <script src="staff-sales.js"></script>
   <script src="shortages.js"></script>
   <script src="campaigns.js"></script>
+  <!-- EKSİKLER PIN KİLİDİ -->
+<style>
+  #shortagePinOverlay {
+    position: fixed; inset: 0; z-index: 99999;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center;
+    padding: 16px;
+  }
+  #shortagePinOverlay.active { display: flex; }
+  .pin-modal {
+    background: #ffffff;
+    border: 2px solid #DEC565;
+    border-radius: 16px;
+    padding: 24px 20px;
+    width: 100%; max-width: 320px;
+    text-align: center;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.25);
+    font-family: inherit;
+  }
+  .pin-modal h3 {
+    margin: 0 0 6px; color: #5B8265; font-size: 19px; font-weight: 700;
+  }
+  .pin-modal p {
+    margin: 0 0 16px; color: #555; font-size: 13px;
+  }
+  #shortagePinInput {
+    width: 100%; box-sizing: border-box;
+    padding: 12px; font-size: 22px; letter-spacing: 8px;
+    text-align: center; border: 1.5px solid #5B8265;
+    border-radius: 10px; outline: none; margin-bottom: 10px;
+  }
+  #shortagePinError {
+    color: #c0392b; font-size: 13px; min-height: 18px; margin-bottom: 10px;
+  }
+  .pin-actions {
+    display: flex; gap: 10px;
+  }
+  .pin-actions button {
+    flex: 1; padding: 11px; border-radius: 10px;
+    border: none; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  #shortagePinCancel { background: #eee; color: #333; }
+  #shortagePinSubmit { background: #5B8265; color: #fff; }
+</style>
+
+<div id="shortagePinOverlay">
+  <div class="pin-modal">
+    <h3>Çalışan Girişi</h3>
+    <p>Eksikler bölümüne erişmek için şifreyi girin.</p>
+    <input type="password" id="shortagePinInput" inputmode="numeric" maxlength="6" placeholder="••••" autocomplete="off">
+    <div id="shortagePinError"></div>
+    <div class="pin-actions">
+      <button type="button" id="shortagePinCancel">Vazgeç</button>
+      <button type="button" id="shortagePinSubmit">Giriş</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    // Çalışan şifresini buradan değiştirebilirsin:
+    const STAFF_PIN = "1234";
+
+    const btn = document.getElementById("homeShortagesBtn");
+    const overlay = document.getElementById("shortagePinOverlay");
+    const input = document.getElementById("shortagePinInput");
+    const errorEl = document.getElementById("shortagePinError");
+    const cancelBtn = document.getElementById("shortagePinCancel");
+    const submitBtn = document.getElementById("shortagePinSubmit");
+
+    let unlockedOnce = false;
+
+    if (!btn) return;
+
+    btn.addEventListener("click", function (e) {
+      if (unlockedOnce) {
+        unlockedOnce = false;
+        return; // Normal tıklamaya izin ver
+      }
+      e.preventDefault();
+      e.stopImmediatePropagation(); // Mevcut Eksikler penceresinin açılmasını engelle
+
+      errorEl.textContent = "";
+      input.value = "";
+      overlay.classList.add("active");
+      setTimeout(() => input.focus(), 100);
+    }, true); // capture fazında yakalar
+
+    function closePin() {
+      overlay.classList.remove("active");
+    }
+
+    function checkPin() {
+      if (input.value.trim() === STAFF_PIN) {
+        closePin();
+        unlockedOnce = true;
+        btn.click(); // Asıl Eksikler ekranını aç
+      } else {
+        errorEl.textContent = "Hatalı şifre, tekrar deneyin.";
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    cancelBtn.addEventListener("click", closePin);
+    submitBtn.addEventListener("click", checkPin);
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") checkPin();
+      if (e.key === "Escape") closePin();
+    });
+    overlay.addEventListener("click", function (e) {
+      if (e.target === overlay) closePin();
+    });
+  })();
+</script>
 </body>
 </html>
