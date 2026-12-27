@@ -2754,7 +2754,7 @@
       <div class="modal-header">
         <div>
           <h2 style="font-size:18px;font-weight:700;color:var(--brand-gold);" data-i18n="pricingModalTitle">AROMABAR — Güncel Kampanya &amp; Fiyat Listesi</h2>
-          <div style="font-size:12.5px;color:#D6E2DA;" data-i18n="pricingModalSub">10 ML, 30 ML, 50 ML ve 100 ML şişe seçenekleri ve çoklu alım kampanyaları</div>
+          <div style="font-size:12.5px;color:#D6E2DA;" data-i18n="pricingModalSub">30 ML, 50 ML ve 100 ML şişe seçenekleri ve çoklu alım kampanyaları</div>
         </div>
         <button class="modal-close" id="closePricingModal">✕</button>
       </div>
@@ -2763,7 +2763,6 @@
           <div class="calc-controls">
             <strong style="font-size:13px;color:var(--brand-green-deep);" data-i18n="calcLabel">Hızlı Kampanya Hesapla:</strong>
             <select id="calcMl">
-              <option value="10">10 ML</option>
               <option value="30">30 ML</option>
               <option value="50" selected>50 ML</option>
               <option value="100">100 ML</option>
@@ -2787,15 +2786,12 @@
             <tr>
               <th data-i18n="thVolume">Hacim</th>
               <th data-i18n="thSeries">Seri</th>
-              <th data-i18n="thUnit">1 ML Birim</th>
               <th data-i18n="thSingle">1 Ürün</th>
               <th data-i18n="thHalf">2. Ürün %50 (Toplam)</th>
               <th data-i18n="thBuy3">3 Al 2 Öde (Toplam)</th>
             </tr>
           </thead>
           <tbody>
-            <tr><td><strong>10 ML</strong></td><td>LUX</td><td>15 ₺</td><td>180 ₺</td><td>270 ₺</td><td>360 ₺</td></tr>
-            <tr><td><strong>10 ML</strong></td><td>DELUX</td><td>21 ₺</td><td>240 ₺</td><td>360 ₺</td><td>480 ₺</td></tr>
             <tr><td><strong>30 ML</strong></td><td>CLASSIC</td><td>13 ₺</td><td>430 ₺</td><td>645 ₺</td><td>860 ₺</td></tr>
             <tr><td><strong>30 ML</strong></td><td>LUX</td><td>15 ₺</td><td>490 ₺</td><td>735 ₺</td><td>980 ₺</td></tr>
             <tr><td><strong>30 ML</strong></td><td>DELUX</td><td>21 ₺</td><td>670 ₺</td><td>1.005 ₺</td><td>1.340 ₺</td></tr>
@@ -3296,19 +3292,16 @@
 
     const SERIES_PRICES = {
       CLASSIC: [
-        { ml: "10 ML", single: "160 ₺", half2nd: "240 ₺", buy3pay2: "320 ₺", unit1: 160, unit2: 240, unit3: 320 },
         { ml: "30 ML", single: "430 ₺", half2nd: "645 ₺", buy3pay2: "860 ₺", unit1: 430, unit2: 645, unit3: 860 },
         { ml: "50 ML", single: "695 ₺", half2nd: "1.042 ₺", buy3pay2: "1.390 ₺", unit1: 695, unit2: 1042, unit3: 1390 },
         { ml: "100 ML", single: "1.350 ₺", half2nd: "2.025 ₺", buy3pay2: "2.700 ₺", unit1: 1350, unit2: 2025, unit3: 2700 }
       ],
       LUX: [
-        { ml: "10 ML", single: "180 ₺", half2nd: "270 ₺", buy3pay2: "360 ₺", unit1: 180, unit2: 270, unit3: 360 },
         { ml: "30 ML", single: "490 ₺", half2nd: "735 ₺", buy3pay2: "980 ₺", unit1: 490, unit2: 735, unit3: 980 },
         { ml: "50 ML", single: "795 ₺", half2nd: "1.192 ₺", buy3pay2: "1.590 ₺", unit1: 795, unit2: 1192, unit3: 1590 },
         { ml: "100 ML", single: "1.550 ₺", half2nd: "2.325 ₺", buy3pay2: "3.100 ₺", unit1: 1550, unit2: 2325, unit3: 3100 }
       ],
       DELUX: [
-        { ml: "10 ML", single: "240 ₺", half2nd: "360 ₺", buy3pay2: "480 ₺", unit1: 240, unit2: 360, unit3: 480 },
         { ml: "30 ML", single: "670 ₺", half2nd: "1.005 ₺", buy3pay2: "1.340 ₺", unit1: 670, unit2: 1005, unit3: 1340 },
         { ml: "50 ML", single: "1.095 ₺", half2nd: "1.642 ₺", buy3pay2: "2.190 ₺", unit1: 1095, unit2: 1642, unit3: 2190 },
         { ml: "100 ML", single: "2.150 ₺", half2nd: "3.225 ₺", buy3pay2: "4.300 ₺", unit1: 2150, unit2: 3225, unit3: 4300 }
@@ -3463,7 +3456,7 @@
         cmpMigros: "Migros Stok",
 
         pricingModalTitle: "AROMABAR — Güncel Kampanya & Fiyat Listesi",
-        pricingModalSub: "10 ML, 30 ML, 50 ML ve 100 ML şişe seçenekleri ve çoklu alım kampanyaları",
+        pricingModalSub: "30 ML, 50 ML ve 100 ML şişe seçenekleri ve çoklu alım kampanyaları",
         calcLabel: "Hızlı Kampanya Hesapla:",
         calcQty1: "1 Adet",
         calcQty2: "2 Adet (2. %50 İndirimli)",
@@ -3679,7 +3672,7 @@
         cmpMigros: "Migros Stock",
 
         pricingModalTitle: "AROMABAR — Current Campaigns & Price List",
-        pricingModalSub: "10 ML, 30 ML, 50 ML and 100 ML bottle options and multi-buy campaigns",
+        pricingModalSub: "30 ML, 50 ML and 100 ML bottle options and multi-buy campaigns",
         calcLabel: "Quick Campaign Calculator:",
         calcQty1: "1 Item",
         calcQty2: "2 Items (2nd 50% Off)",
