@@ -1,6 +1,6 @@
 /* AROMABAR yılbaşı teması: kar, ışıklar, kardan adam, logoda Noel şapkası */
 (function () {
-  var BITIS = new Date('2027-01-08T00:00:00'); // bu tarihten sonra tema kendiliğinden kapanır
+  var BITIS = new Date('2027-01-02T00:00:00'); // bu tarihten sonra tema kendiliğinden kapanır
   var KATMAN = 5;                              // animasyon görünmezse 5 yapın
   var LOGO = 'img[alt="AROMABAR Logo"]';
   if (new Date() > BITIS) return;
